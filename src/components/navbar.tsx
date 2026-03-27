@@ -8,6 +8,7 @@ import type { User } from "@supabase/supabase-js";
 
 const navLinks = [
   { href: "/", label: "Home" },
+  { href: "/films", label: "Films" },
   { href: "/news", label: "News" },
   { href: "/trailers", label: "Trailers" },
   { href: "/exclusive", label: "Exclusive" },

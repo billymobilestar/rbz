@@ -173,9 +173,10 @@ export default async function HomePage() {
           {films && films.length > 0 ? (
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
               {(films as Film[]).map((film) => (
-                <div
+                <Link
                   key={film.id}
-                  className="bg-card rounded-xl border border-border p-4 hover:border-primary/50 transition-all group"
+                  href={`/films/${film.id}`}
+                  className="bg-card rounded-xl border border-border p-4 hover:border-primary/50 transition-all group block"
                 >
                   <div className="aspect-2/3 rounded-lg bg-secondary mb-3 flex items-center justify-center overflow-hidden">
                     {film.poster_url ? (
@@ -191,7 +192,7 @@ export default async function HomePage() {
                     <p className="text-xs text-muted">{film.year}</p>
                     {film.genre && <p className="text-xs text-primary">{film.genre}</p>}
                   </div>
-                </div>
+                </Link>
               ))}
             </div>
           ) : (
@@ -199,14 +200,9 @@ export default async function HomePage() {
           )}
 
           <div className="text-center mt-8">
-            <a
-              href="https://letterboxd.com/studio/rhythm-boyz-entertainment/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-primary hover:underline text-sm"
-            >
-              View full filmography on Letterboxd &rarr;
-            </a>
+            <Link href="/films" className="text-primary hover:underline text-sm">
+              View full filmography &rarr;
+            </Link>
           </div>
         </div>
       </section>
