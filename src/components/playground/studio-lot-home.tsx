@@ -517,6 +517,96 @@ export default function StudioLotHome({ trailers, articles, films }: StudioLotHo
           e.currentTarget.style.setProperty("--parallax-y", `${y}`);
         }}
       >
+        {/* ── BACKGROUND: Broadcast control room ────────── */}
+
+        {/* Server rack silhouettes — left wall */}
+        <div className="absolute left-0 top-0 bottom-0 w-[12%] pointer-events-none opacity-[0.07]">
+          {/* Rack units */}
+          {Array.from({ length: 8 }).map((_, i) => (
+            <div key={`rack-l-${i}`} className="border border-white/20 mx-2 mb-1"
+              style={{ height: `${10 + seededRandom(i + 300) * 5}%` }}>
+              {/* LEDs */}
+              <div className="flex gap-1 p-1.5">
+                <motion.div className="w-1 h-1 rounded-full bg-green-400"
+                  animate={{ opacity: [0.3, 1, 0.3] }}
+                  transition={{ duration: 1 + seededRandom(i + 310) * 2, repeat: Infinity, delay: seededRandom(i + 320) * 3 }} />
+                <motion.div className="w-1 h-1 rounded-full bg-blue-400"
+                  animate={{ opacity: [0.5, 1, 0.5] }}
+                  transition={{ duration: 0.8 + seededRandom(i + 330) * 1.5, repeat: Infinity, delay: seededRandom(i + 340) * 2 }} />
+                <div className="w-1 h-1 rounded-full bg-red-400/30" />
+              </div>
+              {/* Horizontal lines like ventilation */}
+              <div className="mx-1.5 space-y-0.5 mt-1">
+                <div className="h-px bg-white/10" />
+                <div className="h-px bg-white/10" />
+                <div className="h-px bg-white/10" />
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Server rack silhouettes — right wall */}
+        <div className="absolute right-0 top-0 bottom-0 w-[12%] pointer-events-none opacity-[0.07]">
+          {Array.from({ length: 8 }).map((_, i) => (
+            <div key={`rack-r-${i}`} className="border border-white/20 mx-2 mb-1"
+              style={{ height: `${10 + seededRandom(i + 400) * 5}%` }}>
+              <div className="flex gap-1 p-1.5 justify-end">
+                <motion.div className="w-1 h-1 rounded-full bg-green-400"
+                  animate={{ opacity: [0.4, 1, 0.4] }}
+                  transition={{ duration: 1.2 + seededRandom(i + 410) * 2, repeat: Infinity, delay: seededRandom(i + 420) * 2 }} />
+                <motion.div className="w-1 h-1 rounded-full bg-yellow-400"
+                  animate={{ opacity: [0.3, 0.8, 0.3] }}
+                  transition={{ duration: 2 + seededRandom(i + 430) * 1, repeat: Infinity, delay: seededRandom(i + 440) }} />
+              </div>
+              <div className="mx-1.5 space-y-0.5 mt-1">
+                <div className="h-px bg-white/10" />
+                <div className="h-px bg-white/10" />
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Audio waveform — bottom background */}
+        <div className="absolute bottom-12 left-0 right-0 h-20 pointer-events-none opacity-[0.05] flex items-end justify-center gap-[2px]">
+          {Array.from({ length: 80 }).map((_, i) => (
+            <motion.div key={`wave-${i}`} className="w-1 bg-primary rounded-full"
+              animate={{ height: [seededRandom(i + 600) * 40 + 5, seededRandom(i + 601) * 60 + 10, seededRandom(i + 602) * 30 + 5] }}
+              transition={{ duration: 1.5 + seededRandom(i + 603) * 2, repeat: Infinity, ease: "easeInOut", delay: seededRandom(i + 604) * 2 }}
+              style={{ minHeight: 3 }} />
+          ))}
+        </div>
+
+        {/* Signal meters — top corners */}
+        <div className="absolute top-16 left-4 pointer-events-none opacity-[0.06]">
+          <div className="flex items-end gap-[2px]">
+            {Array.from({ length: 6 }).map((_, i) => (
+              <motion.div key={`meter-l-${i}`}
+                className={`w-1.5 rounded-t-sm ${i < 2 ? "bg-green-400" : i < 4 ? "bg-yellow-400" : "bg-red-400"}`}
+                animate={{ height: [4 + i * 3, 8 + i * 4, 4 + i * 3] }}
+                transition={{ duration: 1 + seededRandom(i + 700) * 1.5, repeat: Infinity, delay: seededRandom(i + 710) * 0.5 }} />
+            ))}
+          </div>
+          <div className="font-mono text-[6px] text-white/30 mt-1">VU-L</div>
+        </div>
+        <div className="absolute top-16 right-4 pointer-events-none opacity-[0.06]">
+          <div className="flex items-end gap-[2px]">
+            {Array.from({ length: 6 }).map((_, i) => (
+              <motion.div key={`meter-r-${i}`}
+                className={`w-1.5 rounded-t-sm ${i < 2 ? "bg-green-400" : i < 4 ? "bg-yellow-400" : "bg-red-400"}`}
+                animate={{ height: [5 + i * 3, 10 + i * 3, 5 + i * 3] }}
+                transition={{ duration: 1.2 + seededRandom(i + 720) * 1.5, repeat: Infinity, delay: seededRandom(i + 730) * 0.8 }} />
+            ))}
+          </div>
+          <div className="font-mono text-[6px] text-white/30 mt-1 text-right">VU-R</div>
+        </div>
+
+        {/* Horizontal cable runs across ceiling */}
+        <div className="absolute top-12 left-0 right-0 pointer-events-none opacity-[0.04]">
+          <div className="h-px bg-white/30" />
+          <div className="h-px bg-white/20 mt-2" />
+          <div className="h-px bg-white/10 mt-3" />
+        </div>
+
         {/* CRT scan lines across entire section */}
         <div className="absolute inset-0 pointer-events-none z-30 opacity-[0.03]"
           style={{ background: "repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(255,255,255,0.1) 2px, rgba(255,255,255,0.1) 4px)" }} />
