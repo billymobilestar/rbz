@@ -502,95 +502,195 @@ export default function StudioLotHome({ trailers, articles, films }: StudioLotHo
       </section>
 
       {/* ═══════════════════════════════════════════════════ */}
-      {/* ZONE 4 — Press Room (News)                        */}
+      {/* ZONE 4 — Media War Room (News)                    */}
       {/* ═══════════════════════════════════════════════════ */}
       <section
         ref={(el) => { sectionRefs.current[3] = el; }}
         id="press"
-        className="snap-section relative overflow-hidden py-20 corkboard-bg"
+        className="snap-section relative overflow-hidden"
+        style={{ background: "#06060a" }}
       >
-        {/* PAPARAZZI FLASH STORM */}
-        <PaparazziFlashes />
+        {/* CRT scan lines across entire section */}
+        <div className="absolute inset-0 pointer-events-none z-30 opacity-[0.03]"
+          style={{ background: "repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(255,255,255,0.1) 2px, rgba(255,255,255,0.1) 4px)" }} />
 
-        {/* Desk lamp spotlight */}
-        <div className="absolute top-0 right-[15%] pointer-events-none z-0">
-          <div className="w-2 h-32 bg-[#5a4a30] mx-auto" />
-          <div className="w-6 h-4 bg-[#7a6a50] rounded-b-full mx-auto" />
-          <div className="w-[300px] h-[400px] mt-1 mx-auto opacity-10"
-            style={{ background: "radial-gradient(ellipse at 50% 0%, rgba(255,240,180,0.4), transparent 70%)", clipPath: "polygon(40% 0%, 60% 0%, 100% 100%, 0% 100%)" }} />
+        {/* Ambient monitor glow on walls */}
+        <div className="absolute inset-0 pointer-events-none"
+          style={{ background: "radial-gradient(ellipse at 50% 40%, rgba(0,150,255,0.04), transparent 60%), radial-gradient(ellipse at 30% 60%, rgba(233,69,96,0.03), transparent 50%), radial-gradient(ellipse at 70% 30%, rgba(0,212,255,0.03), transparent 50%)" }} />
+
+        {/* Top bar — broadcast control header */}
+        <div className="relative z-20 flex items-center justify-between px-6 py-3 border-b border-[#1a1a2a]" style={{ background: "rgba(10,10,18,0.9)" }}>
+          <div className="flex items-center gap-3">
+            {/* LIVE indicator */}
+            <motion.div className="flex items-center gap-1.5"
+              animate={{ opacity: [1, 0.3, 1] }} transition={{ duration: 1.5, repeat: Infinity }}>
+              <div className="w-2.5 h-2.5 rounded-full bg-red-500" style={{ boxShadow: "0 0 8px rgba(255,0,0,0.6)" }} />
+              <span className="font-mono text-xs text-red-400 font-bold tracking-wider">LIVE</span>
+            </motion.div>
+            <div className="w-px h-4 bg-[#2a2a3e]" />
+            <span className="font-mono text-xs text-muted">RBZ BROADCAST NETWORK</span>
+          </div>
+          <div className="flex items-center gap-3">
+            <span className="font-mono text-xs text-muted">CH-04</span>
+            <div className="w-px h-4 bg-[#2a2a3e]" />
+            {/* REC indicator */}
+            <motion.div className="flex items-center gap-1.5"
+              animate={{ opacity: [1, 0, 1] }} transition={{ duration: 2, repeat: Infinity }}>
+              <div className="w-2 h-2 rounded-full bg-red-600" />
+              <span className="font-mono text-[10px] text-red-500 font-bold">REC</span>
+            </motion.div>
+          </div>
         </div>
 
-        {/* Scattered paper clips */}
-        <div className="absolute top-20 left-[8%] rotate-45 opacity-20 pointer-events-none">
-          <div className="w-3 h-8 border-2 border-gray-400 rounded-full" />
-        </div>
-        <div className="absolute bottom-32 right-[12%] -rotate-20 opacity-15 pointer-events-none">
-          <div className="w-3 h-8 border-2 border-gray-400 rounded-full" />
-        </div>
+        {/* "BREAKING NEWS" flash banner */}
+        <motion.div className="relative z-20 overflow-hidden"
+          style={{ background: "linear-gradient(90deg, #8b0000, #cc0000, #8b0000)" }}
+          animate={{ opacity: [1, 0.7, 1] }} transition={{ duration: 0.8, repeat: Infinity }}>
+          <div className="flex items-center py-1.5">
+            <span className="font-display text-white text-sm tracking-[0.3em] px-4 shrink-0">BREAKING</span>
+            <div className="overflow-hidden flex-1">
+              <motion.div className="flex whitespace-nowrap"
+                animate={{ x: ["0%", "-50%"] }} transition={{ duration: 20, repeat: Infinity, ease: "linear" }}>
+                {articles.map((a, i) => (
+                  <span key={`ticker1-${i}`} className="font-mono text-xs text-white/90 mx-8">{a.title} &bull;</span>
+                ))}
+                {articles.map((a, i) => (
+                  <span key={`ticker2-${i}`} className="font-mono text-xs text-white/90 mx-8">{a.title} &bull;</span>
+                ))}
+              </motion.div>
+            </div>
+          </div>
+        </motion.div>
 
-        {/* Coffee ring stain */}
-        <div className="absolute bottom-24 left-[20%] opacity-[0.08] pointer-events-none">
-          <div className="w-16 h-16 rounded-full border-4 border-amber-900" />
-        </div>
-        <div className="absolute top-40 right-[25%] opacity-[0.06] pointer-events-none">
-          <div className="w-12 h-12 rounded-full border-3 border-amber-800" />
-        </div>
-
-        <div className="max-w-6xl mx-auto px-4 relative z-10">
-          <motion.h2 className="font-display text-5xl md:text-7xl text-center text-white mb-4 drop-shadow-lg"
-            initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
-            FRESH OFF THE PRESS
-          </motion.h2>
-          <motion.p className="text-center text-white/40 text-sm mb-16 tracking-widest"
-            initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ delay: 0.2 }}>
-            LATEST NEWS & UPDATES
-          </motion.p>
-
+        {/* Monitor Wall */}
+        <div className="relative z-10 max-w-7xl mx-auto px-4 py-12">
           {articles.length > 0 ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 justify-items-center">
-              {articles.map((article, i) => (
-                <motion.div key={article.id}
-                  initial={{ opacity: 0, y: 50, rotate: cardRotations[i] }}
-                  whileInView={{ opacity: 1, y: 0, rotate: cardRotations[i] }}
-                  whileHover={{ rotate: 0, scale: 1.06, y: -8 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.15, duration: 0.5, type: "spring", stiffness: 200, damping: 20 }}
-                  className="w-full max-w-sm relative"
-                >
-                  {/* Pushpin */}
-                  <div className="absolute -top-3 left-1/2 -translate-x-1/2 z-20">
-                    <div className="w-5 h-5 rounded-full bg-red-600 border-2 border-red-800 shadow-lg"
-                      style={{ boxShadow: "0 2px 4px rgba(0,0,0,0.4), inset 0 1px 2px rgba(255,255,255,0.2)" }} />
-                    <div className="w-1 h-2 bg-gray-400 mx-auto -mt-0.5" />
-                  </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-3">
+              {articles.map((article, i) => {
+                const isMain = i === 0;
+                return (
+                  <motion.div
+                    key={article.id}
+                    initial={{ opacity: 0, scale: 0.9 }}
+                    whileInView={{ opacity: 1, scale: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: i * 0.12, duration: 0.4 }}
+                    className={isMain ? "md:col-span-2 md:row-span-2" : ""}
+                  >
+                    <Link href={`/news/${article.slug}`} className="group block relative">
+                      {/* Monitor frame */}
+                      <div className="relative rounded-sm overflow-hidden"
+                        style={{
+                          border: "3px solid #1a1a2a",
+                          boxShadow: `0 0 20px rgba(${isMain ? "0,150,255" : "233,69,96"},0.1), inset 0 0 30px rgba(0,0,0,0.5)`,
+                          background: "#0a0a10",
+                        }}>
 
-                  {/* Red string connection */}
-                  {i < articles.length - 1 && i < 2 && (
-                    <div className="hidden lg:block absolute top-0 -right-8 w-16 h-px bg-red-800/30 rotate-12" />
-                  )}
+                        {/* Screen content */}
+                        <div className={`relative overflow-hidden ${isMain ? "aspect-video" : "aspect-video"}`}>
+                          {article.cover_image_url ? (
+                            <img src={article.cover_image_url} alt={article.title}
+                              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                          ) : (
+                            <div className="w-full h-full bg-[#0a0a12] flex items-center justify-center">
+                              <span className="font-mono text-muted/30 text-xs">NO SIGNAL</span>
+                            </div>
+                          )}
 
-                  <Link href={`/news/${article.slug}`}
-                    className="block bg-[#faf5eb] p-3 rounded shadow-xl hover:shadow-2xl transition-all"
-                    style={{ boxShadow: "4px 4px 12px rgba(0,0,0,0.3)" }}>
-                    {article.cover_image_url && (
-                      <div className="aspect-video overflow-hidden rounded-sm mb-3 border border-[#e8e0d0]">
-                        <img src={article.cover_image_url} alt={article.title} className="w-full h-full object-cover" />
+                          {/* CRT overlay on each monitor */}
+                          <div className="absolute inset-0 pointer-events-none opacity-[0.04]"
+                            style={{ background: "repeating-linear-gradient(0deg, transparent, transparent 1px, rgba(255,255,255,0.08) 1px, rgba(255,255,255,0.08) 2px)" }} />
+
+                          {/* Color aberration edge */}
+                          <div className="absolute inset-0 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                            style={{ boxShadow: "inset 2px 0 8px rgba(255,0,0,0.1), inset -2px 0 8px rgba(0,100,255,0.1)" }} />
+
+                          {/* Bottom info bar */}
+                          <div className="absolute bottom-0 left-0 right-0 p-3 md:p-4"
+                            style={{ background: "linear-gradient(transparent, rgba(0,0,0,0.9) 40%)" }}>
+                            {/* Channel tag */}
+                            <div className="flex items-center gap-2 mb-2">
+                              <div className="px-1.5 py-0.5 bg-primary/90 rounded-sm">
+                                <span className="font-mono text-[9px] text-white font-bold">RBZ {String(i + 1).padStart(2, "0")}</span>
+                              </div>
+                              {i === 0 && (
+                                <motion.div className="px-1.5 py-0.5 bg-red-600 rounded-sm"
+                                  animate={{ opacity: [1, 0.4, 1] }} transition={{ duration: 1, repeat: Infinity }}>
+                                  <span className="font-mono text-[9px] text-white font-bold">LIVE</span>
+                                </motion.div>
+                              )}
+                              <span className="font-mono text-[9px] text-white/40">
+                                {new Date(article.created_at).toLocaleDateString("en-US", { month: "short", day: "numeric" }).toUpperCase()}
+                              </span>
+                            </div>
+                            <h3 className={`font-semibold text-white leading-tight group-hover:text-primary transition-colors ${isMain ? "text-base md:text-xl line-clamp-2" : "text-xs md:text-sm line-clamp-2"}`}>
+                              {article.title}
+                            </h3>
+                          </div>
+
+                          {/* Timestamp overlay — top right */}
+                          <div className="absolute top-2 right-2">
+                            <span className="font-mono text-[9px] text-white/30 bg-black/50 px-1.5 py-0.5 rounded-sm">
+                              {new Date(article.created_at).toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" })}
+                            </span>
+                          </div>
+
+                          {/* Corner brackets — like a viewfinder */}
+                          <div className="absolute top-2 left-2 w-4 h-4 border-l-2 border-t-2 border-white/20 pointer-events-none" />
+                          <div className="absolute top-2 right-8 w-4 h-4 border-r-2 border-t-2 border-white/20 pointer-events-none" />
+                          <div className="absolute bottom-14 left-2 w-4 h-4 border-l-2 border-b-2 border-white/20 pointer-events-none" />
+                        </div>
                       </div>
-                    )}
-                    <h3 className="text-sm font-semibold text-gray-900 line-clamp-2 mb-1">{article.title}</h3>
-                    <time className="text-xs text-gray-500">
-                      {new Date(article.created_at).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}
-                    </time>
-                    {/* Tape strip decoration */}
-                    <div className="absolute -top-1 right-4 w-8 h-5 bg-yellow-100/50 rotate-6 rounded-sm" style={{ backdropFilter: "blur(1px)" }} />
-                  </Link>
-                </motion.div>
-              ))}
+
+                      {/* Monitor stand / label */}
+                      <div className="flex items-center justify-between mt-1 px-1">
+                        <span className="font-mono text-[8px] text-muted/30 tracking-wider">MON-{String(i + 1).padStart(3, "0")}</span>
+                        <div className="flex gap-1">
+                          <div className="w-1 h-1 rounded-full bg-green-500/40" />
+                          <div className="w-1 h-1 rounded-full bg-muted/20" />
+                        </div>
+                      </div>
+                    </Link>
+                  </motion.div>
+                );
+              })}
             </div>
           ) : (
-            <p className="text-center text-white/60 font-display text-2xl tracking-widest">NEWS COMING SOON</p>
+            <div className="text-center py-20">
+              <motion.div animate={{ opacity: [0.3, 0.6, 0.3] }} transition={{ duration: 2, repeat: Infinity }}>
+                <p className="font-mono text-muted/40 text-sm tracking-widest">NO SIGNAL</p>
+              </motion.div>
+              <div className="mt-4 w-32 h-px bg-muted/10 mx-auto" />
+              <p className="font-display text-2xl text-foreground/20 mt-4 tracking-widest">STANDBY</p>
+            </div>
           )}
         </div>
+
+        {/* Bottom news ticker */}
+        <div className="relative z-20 border-t border-[#1a1a2a]" style={{ background: "rgba(10,10,18,0.95)" }}>
+          <div className="flex items-center">
+            <div className="shrink-0 px-4 py-2 bg-primary/90">
+              <span className="font-display text-xs text-white tracking-widest">LATEST</span>
+            </div>
+            <div className="overflow-hidden flex-1 py-2">
+              <motion.div className="flex whitespace-nowrap"
+                animate={{ x: ["0%", "-50%"] }} transition={{ duration: 30, repeat: Infinity, ease: "linear" }}>
+                {articles.map((a, i) => (
+                  <span key={`bottom1-${i}`} className="font-mono text-[11px] text-muted mx-6">{a.title} &mdash; {new Date(a.created_at).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}</span>
+                ))}
+                {articles.map((a, i) => (
+                  <span key={`bottom2-${i}`} className="font-mono text-[11px] text-muted mx-6">{a.title} &mdash; {new Date(a.created_at).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}</span>
+                ))}
+              </motion.div>
+            </div>
+          </div>
+        </div>
+
+        {/* TV static flicker */}
+        <motion.div className="absolute inset-0 pointer-events-none z-40 opacity-0"
+          animate={{ opacity: [0, 0, 0, 0.03, 0, 0, 0, 0, 0, 0.02, 0, 0, 0, 0, 0, 0, 0.04, 0, 0, 0] }}
+          transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
+          style={{ background: "repeating-linear-gradient(0deg, transparent, transparent 1px, rgba(255,255,255,0.5) 1px, rgba(255,255,255,0.5) 2px)" }} />
       </section>
 
       {/* ═══════════════════════════════════════════════════ */}
