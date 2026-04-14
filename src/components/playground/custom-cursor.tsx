@@ -17,7 +17,7 @@ export default function CustomCursor() {
     if (mq.matches) { setIsTouch(true); return; }
 
     let lastX = 0;
-    let animFrame: number;
+    let animFrame: number | undefined;
 
     const onMove = (e: MouseEvent) => {
       springX.set(e.clientX);
@@ -51,7 +51,7 @@ export default function CustomCursor() {
       window.removeEventListener("mouseout", onOut);
       document.documentElement.removeEventListener("mouseleave", onLeave);
       document.documentElement.removeEventListener("mouseenter", onEnter);
-      cancelAnimationFrame(animFrame);
+      if (animFrame) cancelAnimationFrame(animFrame);
     };
   }, [springX, springY, visible]);
 
