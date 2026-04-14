@@ -22,16 +22,22 @@ const SECTIONS = ["gate", "screening", "posters", "press", "vault"];
 
 /* ── Floating Particles ─────────────────────────────── */
 
+// Seeded pseudo-random to avoid hydration mismatches
+function seededRandom(seed: number) {
+  const x = Math.sin(seed * 9301 + 49297) * 49297;
+  return x - Math.floor(x);
+}
+
 function DustParticles({ count = 20 }: { count?: number }) {
   const particles = useMemo(
     () =>
       Array.from({ length: count }).map((_, i) => ({
-        x: Math.random() * 100,
-        y: Math.random() * 100,
-        size: Math.random() * 3 + 1,
-        duration: Math.random() * 8 + 6,
-        delay: Math.random() * 4,
-        opacity: Math.random() * 0.3 + 0.1,
+        x: seededRandom(i * 3 + 1) * 100,
+        y: seededRandom(i * 3 + 2) * 100,
+        size: seededRandom(i * 3 + 3) * 3 + 1,
+        duration: seededRandom(i * 5 + 4) * 8 + 6,
+        delay: seededRandom(i * 5 + 5) * 4,
+        opacity: seededRandom(i * 5 + 6) * 0.3 + 0.1,
       })),
     [count]
   );
@@ -59,12 +65,12 @@ function PaparazziFlashes() {
     const positions = [];
     for (let i = 0; i < 30; i++) {
       positions.push({
-        x: Math.random() * 100,
-        y: Math.random() * 70 + 5, // keep in upper 75%
-        size: Math.random() * 40 + 20, // 20-60px glow
-        delay: Math.random() * 4,
-        duration: 0.08 + Math.random() * 0.06, // very fast — 80-140ms flash
-        interval: 1.5 + Math.random() * 3, // 1.5-4.5s between flashes
+        x: seededRandom(i * 7 + 100) * 100,
+        y: seededRandom(i * 7 + 101) * 70 + 5,
+        size: seededRandom(i * 7 + 102) * 40 + 20,
+        delay: seededRandom(i * 7 + 103) * 4,
+        duration: 0.08 + seededRandom(i * 7 + 104) * 0.06,
+        interval: 1.5 + seededRandom(i * 7 + 105) * 3,
       });
     }
     return positions;
@@ -115,24 +121,64 @@ function PaparazziFlashes() {
         transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
       />
 
-      {/* Camera silhouettes at the edges */}
+      {/* Detailed DSLR camera photographers along edges */}
       {[
-        { x: "3%", y: "10%", rot: 5, size: 34 },
-        { x: "92%", y: "8%", rot: -8, size: 38 },
-        { x: "5%", y: "40%", rot: 10, size: 30 },
-        { x: "94%", y: "35%", rot: -5, size: 32 },
-        { x: "2%", y: "65%", rot: -3, size: 28 },
-        { x: "95%", y: "60%", rot: 7, size: 36 },
-        { x: "8%", y: "80%", rot: 12, size: 26 },
-        { x: "90%", y: "78%", rot: -10, size: 30 },
+        { x: "1%", y: "8%", rot: 15, size: 80, flip: false },
+        { x: "88%", y: "5%", rot: -12, size: 90, flip: true },
+        { x: "0%", y: "38%", rot: 8, size: 75, flip: false },
+        { x: "90%", y: "32%", rot: -6, size: 85, flip: true },
+        { x: "2%", y: "62%", rot: -5, size: 70, flip: false },
+        { x: "89%", y: "58%", rot: 10, size: 80, flip: true },
+        { x: "4%", y: "82%", rot: 18, size: 65, flip: false },
+        { x: "87%", y: "80%", rot: -15, size: 75, flip: true },
+        { x: "15%", y: "3%", rot: 5, size: 60, flip: false },
+        { x: "78%", y: "2%", rot: -3, size: 65, flip: true },
       ].map((cam, i) => (
         <div
           key={`cam-${i}`}
-          className="absolute opacity-[0.12]"
-          style={{ left: cam.x, top: cam.y, transform: `rotate(${cam.rot}deg)` }}
+          className="absolute opacity-25"
+          style={{
+            left: cam.x, top: cam.y,
+            transform: `rotate(${cam.rot}deg) ${cam.flip ? "scaleX(-1)" : ""}`,
+          }}
         >
-          <svg width={cam.size} height={cam.size * 0.8} viewBox="0 0 24 20" fill="white">
-            <path d="M20 4h-3.17L15 2H9L7.17 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-8 13c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z" />
+          {/* Detailed DSLR camera with lens, grip, flash */}
+          <svg width={cam.size} height={cam.size * 0.7} viewBox="0 0 120 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+            {/* Camera body */}
+            <rect x="20" y="20" width="80" height="50" rx="4" fill="#2a2a2a" stroke="#444" strokeWidth="1.5" />
+            {/* Top plate / pentaprism */}
+            <path d="M35 20 L45 8 L75 8 L85 20" fill="#333" stroke="#444" strokeWidth="1" />
+            {/* Built-in flash */}
+            <rect x="50" y="5" width="20" height="4" rx="1" fill="#555" />
+            {/* Lens barrel */}
+            <circle cx="60" cy="45" r="22" fill="#1a1a1a" stroke="#555" strokeWidth="2" />
+            <circle cx="60" cy="45" r="17" fill="#111" stroke="#444" strokeWidth="1.5" />
+            <circle cx="60" cy="45" r="12" fill="#0a0a0a" stroke="#333" strokeWidth="1" />
+            {/* Lens glass — reflective */}
+            <circle cx="60" cy="45" r="8" fill="#0d1117" />
+            <ellipse cx="57" cy="42" rx="3" ry="2" fill="rgba(255,255,255,0.08)" />
+            {/* Lens ring */}
+            <circle cx="60" cy="45" r="20" fill="none" stroke="#3a3a3a" strokeWidth="0.5" strokeDasharray="2 2" />
+            {/* Grip */}
+            <rect x="15" y="22" width="8" height="46" rx="3" fill="#222" stroke="#3a3a3a" strokeWidth="1" />
+            {/* Grip texture */}
+            <line x1="17" y1="28" x2="21" y2="28" stroke="#333" strokeWidth="0.5" />
+            <line x1="17" y1="32" x2="21" y2="32" stroke="#333" strokeWidth="0.5" />
+            <line x1="17" y1="36" x2="21" y2="36" stroke="#333" strokeWidth="0.5" />
+            <line x1="17" y1="40" x2="21" y2="40" stroke="#333" strokeWidth="0.5" />
+            <line x1="17" y1="44" x2="21" y2="44" stroke="#333" strokeWidth="0.5" />
+            {/* Shutter button */}
+            <circle cx="40" cy="18" r="3" fill="#444" stroke="#555" strokeWidth="0.5" />
+            {/* Mode dial */}
+            <circle cx="80" cy="16" r="5" fill="#333" stroke="#444" strokeWidth="0.5" />
+            <line x1="80" y1="12" x2="80" y2="14" stroke="#666" strokeWidth="0.5" />
+            {/* Hot shoe */}
+            <rect x="52" y="4" width="16" height="2" fill="#444" />
+            {/* Viewfinder */}
+            <rect x="55" y="10" width="10" height="6" rx="1" fill="#1a1a1a" stroke="#444" strokeWidth="0.5" />
+            {/* Strap lug */}
+            <circle cx="100" cy="28" r="2" fill="none" stroke="#555" strokeWidth="1" />
+            <circle cx="20" cy="28" r="2" fill="none" stroke="#555" strokeWidth="1" />
           </svg>
         </div>
       ))}
@@ -306,7 +352,7 @@ export default function StudioLotHome({ trailers, articles, films }: StudioLotHo
           <div className="flex justify-center gap-1 items-end h-full px-8">
             {Array.from({ length: 20 }).map((_, i) => (
               <div key={i} className="rounded-t-full bg-[#0c0c10] border-t border-x border-[#1a1a22]"
-                style={{ width: `${4 + Math.random()}%`, height: `${45 + Math.sin(i * 0.5) * 15}%`, opacity: 0.9 }} />
+                style={{ width: `${4 + seededRandom(i + 200) * 0.8}%`, height: `${45 + Math.sin(i * 0.5) * 15}%`, opacity: 0.9 }} />
             ))}
           </div>
         </div>
