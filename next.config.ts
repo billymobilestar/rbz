@@ -1,7 +1,14 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  images: {
+    remotePatterns: [
+      { hostname: "image.tmdb.org" },
+      { hostname: "img.youtube.com" },
+      { hostname: "placehold.co" },
+      { hostname: "*.supabase.co" },
+    ],
+  },
 };
 
 export default nextConfig;

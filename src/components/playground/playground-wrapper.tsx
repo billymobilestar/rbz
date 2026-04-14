@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import GrainOverlay from "./grain-overlay";
 import CustomCursor from "./custom-cursor";
+import IntroSequence from "./intro-sequence";
 
 const EXCLUDED_PREFIXES = ["/admin", "/auth"];
 
@@ -27,11 +28,17 @@ export default function PlaygroundWrapper({
     return <>{children}</>;
   }
 
+  const isHome = pathname === "/";
+
   return (
     <>
       <GrainOverlay />
       <CustomCursor />
-      {children}
+      {isHome ? (
+        <IntroSequence>{children}</IntroSequence>
+      ) : (
+        children
+      )}
     </>
   );
 }

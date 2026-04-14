@@ -4,42 +4,38 @@ import { useEffect, useState } from "react";
 import { motion, useSpring } from "framer-motion";
 
 export default function CustomCursor() {
-  const [pos, setPos] = useState({ x: 0, y: 0 });
-  const [hovering, setHovering] = useState(false);
   const [visible, setVisible] = useState(false);
+  const [hovering, setHovering] = useState(false);
   const [isTouch, setIsTouch] = useState(false);
+  const [rotation, setRotation] = useState(0);
 
-  const springX = useSpring(0, { damping: 25, stiffness: 250 });
-  const springY = useSpring(0, { damping: 25, stiffness: 250 });
+  const springX = useSpring(0, { damping: 20, stiffness: 200 });
+  const springY = useSpring(0, { damping: 20, stiffness: 200 });
 
   useEffect(() => {
     const mq = window.matchMedia("(pointer: coarse)");
-    if (mq.matches) {
-      setIsTouch(true);
-      return;
-    }
+    if (mq.matches) { setIsTouch(true); return; }
+
+    let lastX = 0;
+    let animFrame: number;
 
     const onMove = (e: MouseEvent) => {
-      setPos({ x: e.clientX, y: e.clientY });
       springX.set(e.clientX);
       springY.set(e.clientY);
       if (!visible) setVisible(true);
+
+      // Spin the reel based on movement speed
+      const dx = e.clientX - lastX;
+      lastX = e.clientX;
+      setRotation((r) => r + dx * 0.8);
     };
 
     const onOver = (e: MouseEvent) => {
-      const target = e.target as HTMLElement;
-      if (target.closest("a, button, [role='button']")) {
-        setHovering(true);
-      }
+      if ((e.target as HTMLElement).closest("a, button, [role='button']")) setHovering(true);
     };
-
     const onOut = (e: MouseEvent) => {
-      const target = e.target as HTMLElement;
-      if (target.closest("a, button, [role='button']")) {
-        setHovering(false);
-      }
+      if ((e.target as HTMLElement).closest("a, button, [role='button']")) setHovering(false);
     };
-
     const onLeave = () => setVisible(false);
     const onEnter = () => setVisible(true);
 
@@ -55,45 +51,61 @@ export default function CustomCursor() {
       window.removeEventListener("mouseout", onOut);
       document.documentElement.removeEventListener("mouseleave", onLeave);
       document.documentElement.removeEventListener("mouseenter", onEnter);
+      cancelAnimationFrame(animFrame);
     };
   }, [springX, springY, visible]);
 
   if (isTouch) return null;
 
-  const ringSize = hovering ? 48 : 32;
+  const size = hovering ? 44 : 32;
+  const spokeCount = 8;
 
   return (
-    <>
-      {/* Dot */}
-      <div
-        className="pointer-events-none fixed z-[10001]"
-        style={{
-          left: pos.x - 4,
-          top: pos.y - 4,
-          width: 8,
-          height: 8,
-          borderRadius: "50%",
-          background: "#e94560",
-          opacity: visible ? 1 : 0,
-          transition: "opacity 0.15s",
-        }}
-      />
-      {/* Trailing ring */}
-      <motion.div
-        className="pointer-events-none fixed z-[10000]"
-        style={{
-          x: springX,
-          y: springY,
-          translateX: "-50%",
-          translateY: "-50%",
-          width: ringSize,
-          height: ringSize,
-          borderRadius: "50%",
-          border: "1.5px solid #e94560",
-          opacity: visible ? 0.6 : 0,
-          transition: "width 0.2s, height 0.2s, opacity 0.15s",
-        }}
-      />
-    </>
+    <motion.div
+      className="pointer-events-none fixed z-[10001]"
+      style={{
+        x: springX,
+        y: springY,
+        translateX: "-50%",
+        translateY: "-50%",
+        width: size,
+        height: size,
+        opacity: visible ? 1 : 0,
+        transition: "width 0.2s, height 0.2s, opacity 0.15s",
+      }}
+    >
+      {/* Film reel SVG */}
+      <svg
+        viewBox="0 0 100 100"
+        className="w-full h-full"
+        style={{ transform: `rotate(${rotation}deg)`, transition: "transform 0.05s linear" }}
+      >
+        {/* Outer ring */}
+        <circle cx="50" cy="50" r="46" fill="none" stroke="#e94560" strokeWidth="3" opacity="0.8" />
+
+        {/* Sprocket holes (small circles around the edge) */}
+        {Array.from({ length: spokeCount }).map((_, i) => {
+          const angle = (i / spokeCount) * Math.PI * 2;
+          const hx = 50 + Math.cos(angle) * 35;
+          const hy = 50 + Math.sin(angle) * 35;
+          return (
+            <circle
+              key={i}
+              cx={hx}
+              cy={hy}
+              r="7"
+              fill="none"
+              stroke="#e94560"
+              strokeWidth="2"
+              opacity="0.6"
+            />
+          );
+        })}
+
+        {/* Center hub */}
+        <circle cx="50" cy="50" r="10" fill="#e94560" opacity={hovering ? "0.9" : "0.5"} />
+        <circle cx="50" cy="50" r="4" fill="#0a0a0f" />
+      </svg>
+    </motion.div>
   );
 }
