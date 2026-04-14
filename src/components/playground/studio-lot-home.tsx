@@ -509,14 +509,65 @@ export default function StudioLotHome({ trailers, articles, films }: StudioLotHo
         id="press"
         className="snap-section relative overflow-hidden"
         style={{ background: "#06060a" }}
+        onMouseMove={(e) => {
+          const rect = e.currentTarget.getBoundingClientRect();
+          const x = ((e.clientX - rect.left) / rect.width - 0.5) * 2; // -1 to 1
+          const y = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+          e.currentTarget.style.setProperty("--parallax-x", `${x}`);
+          e.currentTarget.style.setProperty("--parallax-y", `${y}`);
+        }}
       >
         {/* CRT scan lines across entire section */}
         <div className="absolute inset-0 pointer-events-none z-30 opacity-[0.03]"
           style={{ background: "repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(255,255,255,0.1) 2px, rgba(255,255,255,0.1) 4px)" }} />
 
-        {/* Ambient monitor glow on walls */}
-        <div className="absolute inset-0 pointer-events-none"
-          style={{ background: "radial-gradient(ellipse at 50% 40%, rgba(0,150,255,0.04), transparent 60%), radial-gradient(ellipse at 30% 60%, rgba(233,69,96,0.03), transparent 50%), radial-gradient(ellipse at 70% 30%, rgba(0,212,255,0.03), transparent 50%)" }} />
+        {/* Parallax background layers */}
+        {/* Layer 1 — deep: slow-moving grid */}
+        <div className="absolute inset-0 pointer-events-none opacity-[0.04] transition-transform duration-700 ease-out"
+          style={{
+            transform: "translate(calc(var(--parallax-x, 0) * -30px), calc(var(--parallax-y, 0) * -30px))",
+            backgroundImage: "linear-gradient(rgba(0,150,255,0.3) 1px, transparent 1px), linear-gradient(90deg, rgba(0,150,255,0.3) 1px, transparent 1px)",
+            backgroundSize: "60px 60px",
+          }} />
+
+        {/* Layer 2 — mid: floating monitor outlines */}
+        <div className="absolute inset-0 pointer-events-none transition-transform duration-500 ease-out"
+          style={{ transform: "translate(calc(var(--parallax-x, 0) * -15px), calc(var(--parallax-y, 0) * -15px))" }}>
+          {[
+            { x: "8%", y: "15%", w: 80, h: 50 },
+            { x: "85%", y: "20%", w: 60, h: 38 },
+            { x: "5%", y: "70%", w: 70, h: 44 },
+            { x: "90%", y: "65%", w: 55, h: 35 },
+            { x: "45%", y: "85%", w: 90, h: 56 },
+            { x: "70%", y: "10%", w: 50, h: 32 },
+            { x: "25%", y: "5%", w: 65, h: 40 },
+          ].map((m, i) => (
+            <div key={`ghost-${i}`} className="absolute rounded-sm border border-white/[0.03]"
+              style={{ left: m.x, top: m.y, width: m.w, height: m.h }} />
+          ))}
+        </div>
+
+        {/* Layer 3 — near: ambient glow orbs that shift with mouse */}
+        <div className="absolute inset-0 pointer-events-none transition-transform duration-300 ease-out"
+          style={{
+            transform: "translate(calc(var(--parallax-x, 0) * -8px), calc(var(--parallax-y, 0) * -8px))",
+            background: "radial-gradient(ellipse at 50% 40%, rgba(0,150,255,0.04), transparent 60%), radial-gradient(ellipse at 30% 60%, rgba(233,69,96,0.03), transparent 50%), radial-gradient(ellipse at 70% 30%, rgba(0,212,255,0.03), transparent 50%)",
+          }} />
+
+        {/* Layer 4 — closest: data streams / binary rain columns */}
+        <div className="absolute inset-0 pointer-events-none overflow-hidden transition-transform duration-200 ease-out"
+          style={{ transform: "translate(calc(var(--parallax-x, 0) * 5px), calc(var(--parallax-y, 0) * 5px))" }}>
+          {[12, 28, 44, 62, 78, 88].map((left, i) => (
+            <motion.div key={`stream-${i}`} className="absolute font-mono text-[8px] text-primary/[0.06] leading-3 select-none"
+              style={{ left: `${left}%`, top: 0 }}
+              animate={{ y: ["-100%", "100%"] }}
+              transition={{ duration: 15 + i * 3, repeat: Infinity, ease: "linear", delay: i * 2 }}>
+              {Array.from({ length: 40 }).map((_, j) => (
+                <div key={j}>{seededRandom(i * 40 + j + 500) > 0.5 ? "1" : "0"}</div>
+              ))}
+            </motion.div>
+          ))}
+        </div>
 
         {/* Top bar — broadcast control header */}
         <div className="relative z-20 flex items-center justify-between px-6 py-3 border-b border-[#1a1a2a]" style={{ background: "rgba(10,10,18,0.9)" }}>
